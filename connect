@@ -1,0 +1,38 @@
+#!/bin/bash
+
+# Use GNU getopt (required for long options on macOS)
+GETOPT=/opt/homebrew/opt/gnu-getopt/bin/getopt
+
+# Parse options with getopt
+OPTS=$($GETOPT -o '' --long bar -n 'connect' -- "$@")
+if [ $? -ne 0 ]; then
+    echo "Failed to parse options" >&2
+    exit 1
+fi
+
+eval set -- "$OPTS"
+
+bar_flag=false
+
+while true; do
+    case "$1" in
+        --bar)
+            bar_flag=true
+            shift
+            ;;
+        --)
+            shift
+            break
+            ;;
+        *)
+            break
+            ;;
+    esac
+done
+
+echo "bar_flag: $bar_flag"
+
+# Echo any remaining passthrough arguments
+if [ $# -gt 0 ]; then
+    echo "Passthrough args: $@"
+fi
